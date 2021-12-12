@@ -1,1 +1,3 @@
 # ERD
+### Used RDBMS
+* MySQL
