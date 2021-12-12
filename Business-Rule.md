@@ -1,1 +1,1 @@
-# Business Rule
+# :clipboard: cucumber-market의 각 기능별 비지니스 로직
