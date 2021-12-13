@@ -12,12 +12,12 @@
  **Master - Slave** 환경을 구축했습니다.
 
 # :video_game: How to Manage
-* 서비스용으로 가장 자주 사용되는 Replication 형태인 1:M 복제는    
+* 서비스용으로 가장 자주 사용되는 **Replication 형태**인 1:M 복제는    
 하나의 Master 서버에 2개 이상의 Slave 서버를 연결시키는 형태입니다.    
    
-* cucumber-market에서는 1:M 복제를 사용하지만 좀 더 간소화한 형태인 1:1로 적용되어 있습니다.   
+* cucumber-market에서는 1:M 복제를 사용하지만 좀 더 간소화한 형태인 **1:1로 적용**되어 있습니다.   
    
-* Master 서버는 INSERT , UPDATE의 쓰기, 변경등의 Create 작업을 Slave 서버는 SELECT 의 Read 작업을 담당합니다.
+* **Master** 서버는 **쓰기**등의 Create 작업을 **Slave 서버**는 **Read 작업**을 담당합니다.
 
 # :notebook: 관련글
 * [**다중 서버 환경에서 세션을 어떻게 관리할 것인가?** 개인블로그](https://wonuk.tistory.com/129)
