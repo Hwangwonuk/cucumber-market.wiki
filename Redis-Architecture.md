@@ -19,6 +19,7 @@
 ![7](https://user-images.githubusercontent.com/86584999/145789363-24037fc0-5fde-421d-8ae2-19e24236b17e.JPG)
    
 # :notebook: 관련글
+* [**Disk Based Database VS In Memory Database** 개인블로그](https://wonuk.tistory.com/130)
 * [**다중 서버 환경에서 세션을 어떻게 관리할 것인가?** 개인블로그](https://wonuk.tistory.com/129)
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
 * [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
