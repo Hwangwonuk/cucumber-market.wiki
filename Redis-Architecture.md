@@ -20,6 +20,7 @@
 * Master 서버는 INSERT , UPDATE의 쓰기, 변경등의 Create 작업을 Slave 서버는 SELECT 의 Read 작업을 담당합니다.
 
 # :notebook: 관련글
+* [**다중 서버 환경에서 세션을 어떻게 관리할 것인가?** 개인블로그](https://wonuk.tistory.com/129)
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
 * [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
 * [**Redis란 무엇인가?** 개인블로그](https://wonuk.tistory.com/118)
