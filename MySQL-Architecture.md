@@ -17,6 +17,14 @@
  **Slave 서버** 는 SELECT 의 Read 작업을 담당합니다.
 <p align="center"><img src="https://user-images.githubusercontent.com/86584999/145742152-421a4d8d-6cc3-4b9a-8b3f-a157211865cc.png" align="center"></p>
 
+# :movie_camera: Result
+### Transactional 애노테이션에서 readOnly가 적용된 메서드를 호출한 경우 - MySQL slave key에 맞는 DataSource를 찾는 Routing클래스    
+<img src="https://user-images.githubusercontent.com/86584999/145847844-9ff565f0-e08f-4d9f-ade6-a51d3a602cb4.JPG" width="70%">   
+   
+   
+### slave에 대한 Connection 객체를 얻어옴
+<img src="https://user-images.githubusercontent.com/86584999/145847856-13f2adfa-7036-4a0e-9ba3-de210289ce3e.JPG" width="70%">
+
 # :notebook: 관련글
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
 * [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
