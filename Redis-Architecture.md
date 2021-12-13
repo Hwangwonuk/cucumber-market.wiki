@@ -8,17 +8,16 @@
    
 3. **결과 :** 사용자는 로그인을 하였지만 세션이 하나의 서버에만 저장되어 다른 서버에서 서비스 이용이 불가능하게 됩니다.    
 *  **따라서,** 다수의 서버의 세션을 관리할 수 있는 **Redis 세션 서버를 따로 구현**하였습니다.   
-또한, 장애대응 및 Redis 캐시메모리의 단점인 **세션유실 방지**를 위하여 Redis Replication을 사용하여   
+또한, 장애대응 및 Redis In 단점인 **세션유실 방지**를 위하여 Redis Replication을 사용하여   
  **Master - Slave** 환경을 구축했습니다.
 
 # :video_game: How to Manage
-* 서비스용으로 가장 자주 사용되는 **Replication 형태**인 1:M 복제는    
-하나의 Master 서버에 2개 이상의 Slave 서버를 연결시키는 형태입니다.    
-   
-* cucumber-market에서는 1:M 복제를 사용하지만 좀 더 간소화한 형태인 **1:1로 적용**되어 있습니다.   
-   
-* **Master** 서버는 **쓰기**등의 Create 작업을 **Slave 서버**는 **Read 작업**을 담당합니다.
+* **Redis**는 휘발성을 가지고있는 메모리상의 데이터 저장소이기 떄문에 항상 **유실될 문제**를 안고 있습니다.   
+그래서 **데이터 복사 기능**을 제공하는데 **데이터를 복사해서 Slave용 레디스 서버 혹은 디스크로 전송**하여   
+**저장하는 방식**을 선택합니다.   
 
+![7](https://user-images.githubusercontent.com/86584999/145789363-24037fc0-5fde-421d-8ae2-19e24236b17e.JPG)
+   
 # :notebook: 관련글
 * [**다중 서버 환경에서 세션을 어떻게 관리할 것인가?** 개인블로그](https://wonuk.tistory.com/129)
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
