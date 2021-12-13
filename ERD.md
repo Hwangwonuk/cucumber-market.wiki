@@ -37,7 +37,10 @@
         WHERE status = 'a' OR status = 'b'
         GROUP BY a.product_idx
         ORDER BY updatetime DESC
-    );</code></pre>
+    );</code></pre>   
+* **실행결과**   
+![1](https://user-images.githubusercontent.com/86584999/145801662-0fc4242f-a810-4680-a7f2-8518a5dd4f27.JPG)   
+
 * **판매글 상세조회를 위한 View** 
 <pre><code>    CREATE VIEW V_PRODUCT_MAIN AS(
         CREATE VIEW V_PRODUCT_DETAIL AS(
@@ -55,7 +58,9 @@
     ON c.comment_idx = d.comment_idx
     WHERE a.status = 'a' OR a.status = 'b'
     group by a.product_idx
-    );</code></pre>
+    );</code></pre>   
+* **실행결과**   
+![2](https://user-images.githubusercontent.com/86584999/145801671-5841e338-1f31-4e43-887d-3886bc60fa6f.JPG)
 ### :question: MySQL View란? 
 * View는 데이터베이스에 존재하는 일종의 가상 테이블입니다.
 * 실제 테이블처럼 행과 열을 가지고 있지만, 실제로 데이터를 저장하지 않습니다.
