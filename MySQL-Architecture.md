@@ -27,10 +27,10 @@
 <img src="https://user-images.githubusercontent.com/86584999/145847856-13f2adfa-7036-4a0e-9ba3-de210289ce3e.JPG" width="70%">
    
 ### :+1: Create 작업인 카테고리 등록 작업을 실행한 경우
-* **Master**
+* **Master** - create 새대분류
 <img src="https://user-images.githubusercontent.com/86584999/145858677-8b3043d5-462d-455f-827e-a07c0519bdab.JPG" width="50%">   
    
-* **Slave**
+* **Slave** - replication 새대분류
 <img src="https://user-images.githubusercontent.com/86584999/145858686-6a5f734d-c5bf-4820-9496-27fd8a71480e.JPG" width="50%">
 
 # :notebook: 관련글
