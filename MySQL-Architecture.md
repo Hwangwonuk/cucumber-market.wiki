@@ -17,3 +17,4 @@
 
 # :notebook: 관련글
 * [Scale UP VS Scale OUT 개인블로그](https://wonuk.tistory.com/120?category=1021792)
+* [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
