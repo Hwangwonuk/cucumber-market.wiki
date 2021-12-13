@@ -16,6 +16,8 @@
 * **Master 서버** 는 INSERT , UPDATE의 쓰기, 변경등의 Create 작업을  
  **Slave 서버** 는 SELECT 의 Read 작업을 담당합니다.
 
+![MySQL 아키텍처](https://user-images.githubusercontent.com/86584999/145742152-421a4d8d-6cc3-4b9a-8b3f-a157211865cc.png)
+
 # :notebook: 관련글
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
 * [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
