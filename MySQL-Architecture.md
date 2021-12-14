@@ -34,5 +34,6 @@
 <img src="https://user-images.githubusercontent.com/86584999/145858686-6a5f734d-c5bf-4820-9496-27fd8a71480e.JPG" width="50%">
 
 # :notebook: 관련글
+* [**부하 분산을 위한 MySQL 쿼리요청 분기** 개인블로그](https://wonuk.tistory.com/131)
 * [**Scale UP VS Scale OUT** 개인블로그](https://wonuk.tistory.com/120?category=1021792)
 * [**레플리케이션, 클러스터링** 개인블로그](https://wonuk.tistory.com/123)
