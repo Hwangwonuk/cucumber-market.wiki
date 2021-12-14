@@ -1,6 +1,6 @@
 # :floppy_disk: ERD
 ## :books: Used RDBMS
-* **MySQL**   
+* **MySQL 8.0.x**   
    
 ## :key: Primary Key
 * **MEMBER** 테이블의 member_id 같은 유일한 값으로 지정된 컬럼이 있다면, PK를 숫자 형태로 지정 하지않았습니다.
