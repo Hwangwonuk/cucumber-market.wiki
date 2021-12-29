@@ -29,8 +29,8 @@ Master -Slave 형식의 **Replication에는 Fork(프로세스를 동일하게 �
 
 * 학습한 결과 **fail over의 용도로 사용**하는것이 더 적합해 보였습니다.   
 Master 서버의 장애로 더이상 사용하지 못할때 Slave를 Master로 승격시켜서 사용하는 것인데,    
-이를 사용하기 위해서는 **센티널**을 생성하고 **Jedis**를(Jedis 는 JedisPool 이라는 커넥션 풀을 이미 제공해 주고 있습니다)사용하여   
-master, slave 모두 관리 할 수 있도록 **설정**하면 됩니다.
+이를 사용하기 위해서는 **센티널**을 생성하고 **Jedis**를(Jedis 는 JedisPool 이라는 커넥션 풀을 이미 제공해 주고 있습니다)   
+사용하여 master, slave 모두 관리 할 수 있도록 **설정**하면 됩니다.   
 설정을 바꾸어주면 자동으로 **fail over처리**가 됩니다.   
 * [**설정방법** 참고](https://co-de.tistory.com/15)   
 * [**설정방법** 참고](https://jamcode.tistory.com/41)   
