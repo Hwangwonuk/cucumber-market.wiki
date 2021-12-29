@@ -8,7 +8,7 @@
    
 3. **결과 :** 사용자는 로그인을 하였지만 세션이 하나의 서버에만 저장되어 다른 서버에서 서비스 이용이 불가능하게 됩니다.    
 *  **따라서,** 다수의 서버의 세션을 관리할 수 있는 **Redis 세션 서버를 따로 구현**하였습니다.   
-또한, 장애대응 및 Redis의 단점인 **세션유실 방지**를 위하여 Redis Replication을 사용하여   
+또한, 장애대응 및 Redis의 단점인 **세션유실 방지**를 위하여 Redis Replication을 사용하여 -> 12/29수정사항 발생   
  **Master - Slave** 환경을 구축했습니다.
 
 # :video_game: How to Manage
@@ -32,6 +32,7 @@ Master 서버의 장애로 더이상 사용하지 못할때 Slave를 Master로 �
 이를 사용하기 위해서는 센티널을 생성하고 Jedis를(Jedis 는 JedisPool 이라는 커넥션 풀을 이미 제공해 주고 있다.)사용하여   
 master, slave 모두 관리 할 수 있도록 설정하면 됩니다.
 설정을 바꾸어주면 자동으로 fail over처리가 됩니다.   
+* [**설정방법** 참고](https://co-de.tistory.com/15)   
 * [**설정방법** 참고](https://jamcode.tistory.com/41)   
 * [**설정방법** 참고](https://blog.naver.com/PostView.nhn?isHttpsRedirect=true&blogId=jooda99&logNo=221464024410)
 
