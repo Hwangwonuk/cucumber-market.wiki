@@ -38,7 +38,7 @@ Docker를 사용함으로써 **무중단 배포**가 가능하게 됩니다.
 ### **서버확장(Salce Out)**
 Docker를 사용하여 Spring Boot Server Image를 만들었기 때문에   
 물리적으로 다른 서버 컴퓨터에서도 쉽고 간편하게 cucumber-market서버를 구축 할 수 있습니다.   
-만약 서비스 이용자가 증가하여 대량의 트래픽이 발생된다면 빠르게 Scale Out을 할 수 있습니다.   
+만약 서비스 이용자가 증가하여 대량의 트래픽이 발생된다면 **빠르게 Scale Out**을 할 수 있습니다.   
    
 ## :heavy_check_mark: 2. NGINX   
 ### 개요   
