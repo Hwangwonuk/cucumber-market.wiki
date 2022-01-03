@@ -13,7 +13,7 @@ DB는 Master - Slave 구조를 구축하여 **MySQL Replication**을 사용했�
 예상하지 못한 오류나 문제가 발생하여 Master 서버가 중지되었더라도   
 **지속적으로 서비스가 운영될 수 있도록 Slave서버가 Master 서버로 승격**되도록 설정되어 있습니다.   
    
-이제는 실제로 다중 서버환경을 구축하여 성능테스트까지 이어가고자 합니다.    
+이제는 **실제로 다중 서버환경을 구축하여 성능테스트**까지 이어가고자 합니다.    
 
 ## :whale: 1. Docker   
 ### 개요
@@ -21,18 +21,53 @@ cucumber-market은 대량의 트래픽이 발생한 상황에서
 안정적인 서버 운영을 위하여 이에 대한 대응으로 **Scale Out**을 선택했습니다.   
    
 이를 위하여 AWS 환경에서 다중서버 환경을 구축하여 개발을 하고자 하였습니다.   
-하지만 AWS 환경에서의 개발은 보안이 중요하다는 피드백을 들었고 아직 보안에 관련되어 학습한 부분이 없기 때문에   
-임시로 로컬 서버에 Docker를 이용하여 하나의 로컬 컴퓨터 안에 **Spring Boot 서버 컨테이너 2개를 구성**하였습니다.   
+하지만 AWS 환경에서의 개발은 보안이 중요하다는 피드백을 받았고 아직 보안에 관련되어 학습한 부분이 없기 때문에   
+임시로 로컬 서버에 Docker를 이용하여 **로컬 컴퓨터 안에 Docker Spring Boot 서버 컨테이너 2개를 구성**하였습니다.   
+   
+### 결과
+Docker에 Spring Boot Server를 이미지로 생성하여 컨테이너를 만들었기 때문에   
+추후 **유지보수나 서버 확장**시 간편하게 적용이 가능해집니다.   
+   
+### **유지보수**   
+Docker를 사용함으로써 **무중단 배포**가 가능하게 됩니다.   
+추후 Jenkins를 사용한 CI/CD 파이프라인을 구축하여 개발자가 Github에 Commit 하게되면   
+**Jenkins가 web hook하여 자동으로 테스트 및 빌드**를 하고 **변경된 코드로 Dokcer Image**를 만들고   
+**Docker Hub에 Push**하게됩니다.   
+결과적으로 cucumber-market의 개발자는 쉽고 빠른 유지보수를 하게됩니다.   
+   
+### **서버확장(Salce Out)**
+Docker를 사용하여 Spring Boot Server Image를 만들었기 때문에   
+물리적으로 다른 서버 컴퓨터에서도 쉽고 간편하게 cucumber-market서버를 구축 할 수 있습니다.   
+만약 서비스 이용자가 증가하여 대량의 트래픽이 발생된다면 빠르게 Scale Out을 할 수 있습니다.   
+   
+## :heavy_check_mark: NGINX   
+### 개요
+다중 서버 환경을 구축함에 따라서 사용자의 요청을 각각의 서버에 분산하기 위하여 **로드밸런싱**이 필요하게 됩니다.   
+여기서 사용되는 것이 바로 NGINX 입니다.   
+   
+**NGINX는 Reverse Proxy구조로 로드밸런서의 역할과 동시에 Web Server로서의 역할** 또한 수행합니다.   
+   
+### 결과   
+기본적으로 로드밸런서 NGINX는 **라운드로빈(요청을 차례대로 각각의 서버에 분산시킴)** 방식으로 요청을 분산하여   
+로드밸런싱을 하게됩니다.   
+   
+이와 동시에 NGINX는 **Web Server로서의 역할**을 수행하기 때문에 **정적 파일을(Image, text 등) NGINX에 저장**하여   
+요청이 WAS서버에 도달하기 이전에 Image파일을 먼저 불러올 수 있게됩니다.   
+이를 통하여 **DB까지 접근하여 Image 경로를 가져오는 과정에서 발생하는 부하를 줄여줍니다.**   
 
-Docker, NGINX, Jenkins에 대하여, 사용이유
+### **Load Balancer**   
 
-# :video_game: How to Manage
-Docker, NGINX, Jenkins 적용방식
+
+### **Web Server**
+**로컬 서버에 정적 데이터인 Image 파일이 저장되던 구조에서 NGINX의 파일 경로에 저장되도록 변경**하여   
+판매글 조회시 보여지는 Image를 보다 빠르게 불러올 수 있게되고    
+결과적으로 **WAS서버가 Image를 찾아오는 과정에서 발생하는 부하를 줄여줍니다.**   
+
 
 # :movie_camera: Result
-각각의 적용 결과 확인
+각각의 적용 결과 확인 이미지 첨부   
    
-# :notebook: 관련글
+# :notebook: 관련글   
 * [**CI/CD 개념정리** 개인블로그](https://wonuk.tistory.com/140?category=1021792)   
 * [**NGINX란 무엇인가? 왜 사용하는가?** 개인블로그](https://wonuk.tistory.com/139?category=1021792)   
 * [**Docker란 무엇인가?** 개인블로그](https://wonuk.tistory.com/136?category=1021792)
