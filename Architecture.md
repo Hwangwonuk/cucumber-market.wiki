@@ -90,11 +90,13 @@ NGINX는 **이벤트(커넥션 형성, 제거, 새로운 요청 처리)기반 �
 각각의 적용 결과 확인 이미지 첨부   
    
 # :notebook: 관련글   
+* [**WebServer와 WAS** 개인블로그](https://wonuk.tistory.com/150)   
+* [**Forward Proxy, Reverse Proxy, Load Balancer** 개인블로그](https://wonuk.tistory.com/142?category=1021792)
 * [**CI/CD 개념정리** 개인블로그](https://wonuk.tistory.com/140?category=1021792)   
 * [**NGINX란 무엇인가? 왜 사용하는가?** 개인블로그](https://wonuk.tistory.com/139?category=1021792)   
 * [**Docker란 무엇인가?** 개인블로그](https://wonuk.tistory.com/136?category=1021792)
 * [**Docker 입문上** 개인블로그](https://wonuk.tistory.com/137?category=1021792)
 * [**Docker 입문下** 개인블로그](https://wonuk.tistory.com/138?category=1021792)
-* [**Forward Proxy, Reverse Proxy, Load Balancer** 개인블로그](https://wonuk.tistory.com/142?category=1021792)
+
 
 
