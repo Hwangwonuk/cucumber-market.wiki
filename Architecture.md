@@ -6,12 +6,16 @@ cucumber-market은 서비스 이용자가 증가함에 따라
 **:seedling: MySQL**   
 DB는 Master - Slave 구조를 구축하여 **MySQL Replication**을 사용했고   
 쓰기(Master)와 읽기(Slave)작업을 분산하여 (사용자의 요청)DB 접근에 대한 **부하를 분산** 하였습니다.   
+   
+[**MySQL Architecture** Wiki](https://github.com/Hwangwonuk/cucumber-market/wiki/MySQL-Architecture)
        
 **:cherries: Redis**   
 추후 사용자가 증가하여 Scale Out된 **다중 서버 환경**에서   
 **로그인 Session 관리**를 위하여 **Redis** Server를 **Master - Slave - Sentinel** 구조로 구축하여   
 예상하지 못한 오류나 문제가 발생하여 Master 서버가 중지되었더라도   
 **지속적으로 서비스가 운영될 수 있도록 Slave서버가 Master 서버로 승격**되도록 설정되어 있습니다.   
+   
+[**Redis Architecture** Wiki](https://github.com/Hwangwonuk/cucumber-market/wiki/Redis-Architecture)
    
 이제는 **실제로 다중 서버환경을 구축하여 성능테스트**까지 이어가고자 합니다.    
 
