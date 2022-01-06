@@ -28,6 +28,9 @@ cucumber-market은 대량의 트래픽이 발생한 상황에서
 하지만 AWS 환경에서의 개발은 보안이 중요하다는 피드백을 받았고 아직 보안에 관련되어 학습한 부분이 없기 때문에   
 임시로 로컬 서버에 Docker를 이용하여 **로컬 컴퓨터 안에 Docker Spring Boot 서버 컨테이너 2개를 구성**하였습니다.   
    
+**AWS 인스턴스 생성**
+![image](https://user-images.githubusercontent.com/86584999/148387693-b8bc58c9-50ab-4175-bbce-c6bbf13849ed.png)
+   
    
 ### 결과
 Docker에 Spring Boot Server를 이미지로 생성하여 컨테이너를 만들었기 때문에   
@@ -87,8 +90,26 @@ NGINX는 **이벤트(커넥션 형성, 제거, 새로운 요청 처리)기반 �
 판매글 조회시 보여지는 Image를 보다 빠르게 불러올 수 있게됩니다.  
    
 # :movie_camera: Result
-각각의 적용 결과 확인 이미지 첨부   
+### :whale: Docker   
+* **gradle wrapper로 gradle task인 bootBuildImage를 사용하여 도커 이미지 빌드**
+![gradle wrapper로 gradle task인 bootBuildImage를 사용하여 도커 이미지 빌드 (이미지 이름 = cucumber-market)](https://user-images.githubusercontent.com/86584999/148388038-ce61ea52-3161-418d-a29d-b931cc7f3b2e.png)
    
+* **Spring Boot 애플리케이션 도커 이미지**
+![Spring Boot 애플리케이션 도커 이미지](https://user-images.githubusercontent.com/86584999/148388184-d95f63cf-2528-4798-9743-a91f74c896da.JPG)
+   
+* **Spring Boot 애플리케이션 이미지 1개를 컨테이너 2개로 띄워서 멀티서버 구축 (외부포트 8080과 8081, 내부포트는 8080)**
+![Spring Boot 애플리케이션 도커 이미지를 서로 다른 외부포트(8080, 8081)로 2개의 컨테이너로 띄움(run)](https://user-images.githubusercontent.com/86584999/148388432-716c9062-1313-4215-9afb-0dd7724e7908.png)
+   
+* **멀티서버 구축 확인**
+![Spring Boot 애플리케이션 이미지 1개를 컨테이너 2개로 띄워서 멀티서버 구축 (외부포트 8080과 8081, 내부포트는 8080)](https://user-images.githubusercontent.com/86584999/148388279-c5171f0d-5eae-4053-9ad0-cec5fa91137c.JPG)
+   
+* **멀티서버 구축 Docker Desktop 확인**   
+![Spring Boot 애플리케이션 이미지 1개를 컨테이너 2개로 띄워서 멀티서버 구축 (Docker Desktop) (외부포트 8080과 8081, 내부포트는 8080)](https://user-images.githubusercontent.com/86584999/148388560-cf732fff-03db-48f1-903b-0a62fc795bad.JPG)
+   
+### :heavy_check_mark: NGINX
+
+
+* ****
 # :notebook: 관련글   
 * [**WebServer와 WAS** 개인블로그](https://wonuk.tistory.com/150)   
 * [**Forward Proxy, Reverse Proxy, Load Balancer** 개인블로그](https://wonuk.tistory.com/142?category=1021792)
