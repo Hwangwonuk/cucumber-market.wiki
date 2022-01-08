@@ -89,6 +89,44 @@ NGINX는 **이벤트(커넥션 형성, 제거, 새로운 요청 처리)기반 �
 **기존의 로컬 서버에 정적 데이터인 Image 파일이 저장되던 구조에서 NGINX의 파일 경로에 저장되도록 변경**하여   
 판매글 조회시 보여지는 Image를 보다 빠르게 불러올 수 있게됩니다.  
    
+### **이벤트 기반 구조**   
+**master process** - 설정 파일을 읽고 설정에 맞게 worker process를 형성하는 프로세스   
+**worker process** - 실제로 일을하는 프로세스   
+   
+worker process가 만들어질 때 각자 배정된 리슨소켓을 배정받습니다.   
+그리고 그 소켓에 새로운 클라이언트로 부터 요청이 들어오면   
+커넥션을 형성하고 그 요청을 처리합니다.   
+그리고 나면 해당 커넥션은 정해진 Keep-Alive 시간만큼 유지됩니다.   
+   
+그런데 커넥션이 형성되어있다고 해서 worker process가   
+해당 커넥션 하나만 한정적으로 담당하지는 않습니다.   
+형성된 커넥션에 아무런 요청이 없다면 새로운 커넥션을 형성하거나   
+이미 만들어진 다른 커넥션으로부터 요청을 처리합니다.   
+   
+엔진엑스에서는 이런 커넥션 형성, 제거, 새로운 요청 처리를 하는것을 **이벤트**라고 부릅니다.   
+그리고 이 이벤트들은 OS커널이 큐 형식으로 worker process에게 전달해줍니다.(멀티플렉싱, epoll)   
+이 이벤트는 큐에담긴 상태에서 worker process가 처리할 때 까지 비동기 방식으로 대기합니다.   
+worker process는 하나의 스레드로 이벤트를 꺼내서 처리 해나갑니다.   
+   
+이렇게되면 **worker process가 쉬지않고 일을 한다는 장점**이 생깁니다.   
+아파치 서버의 구조와 비교를 했을때 요청이 없으면 방치되는 프로세스보다   
+**서버 자원을 훨씬 효율적으로 사용**하게 됩니다.   
+   
+**그런데 만약 이 요청중 하나가 시간이 오래걸리는 작업이라면?**    
+예를 들어 시간이 오래걸리는 디스크를 읽고쓰는 작업이라면 그 뒤에있는 이벤트는   
+요청을 처리하는동안 **블러킹**됩니다.   
+이를위해 오래걸리는 작업을 수행하기 위해 **Thread Pool을 만들어 놓습니다.**   
+   
+그리고 worker process는 지금 처리할 요청이 시간이 오래걸릴것 같다면   
+해당 스레드풀에게 요청을 위임하고 큐 안에있는 다른 이벤트를 처리합니다.   
+이러한 worker process는 cpu 코어 개수만큼 생성합니다.   
+   
+이렇게되면 코어가 담당하는 프로세스를 바꾸는 횟수를 대폭 줄일 수 있습니다.   
+즉, CPU가 부가적인 일을 하지 않아도 됩니다.   
+이로써 **CPU의 컨텍스트 스위칭 사용을 줄이는 것입니다.**   
+이것이 바로 엔진엑스가 채택한 **이벤트 드리븐 모델, 즉 이벤트 기반 구조**이고   
+아파치 서버와 가장 큰 차이점입니다.   
+
 # :movie_camera: Result
 ### :whale: Docker   
 * **gradle wrapper로 gradle task인 bootBuildImage를 사용하여 도커 이미지 빌드**
@@ -107,9 +145,21 @@ NGINX는 **이벤트(커넥션 형성, 제거, 새로운 요청 처리)기반 �
 ![Spring Boot 애플리케이션 이미지 1개를 컨테이너 2개로 띄워서 멀티서버 구축 (Docker Desktop) (외부포트 8080과 8081, 내부포트는 8080)](https://user-images.githubusercontent.com/86584999/148388560-cf732fff-03db-48f1-903b-0a62fc795bad.JPG)
    
 ### :heavy_check_mark: NGINX
-
-
-* ****
+* **8080, 8081 upstream설정 proxy_pass설정**   
+![1) localhost 8080, 8081을 upstream으로 설정하고 이를 모든 URL의 proxy_pass로 설정2) Apache 웹서버와 Nginx 웹서버의 포트번호 기본값이 모두 80이므로, 충돌을 피하기 위해 Nginx 포트를 81로 변경](https://user-images.githubusercontent.com/86584999/148642471-267c4f88-cec8-4b57-95d2-9378484d431c.PNG)
+   
+* **docker ps 결과(Spring Boot 서버 애플리케이션 2개, Nginx 1개)**   
+![docker ps 결과(Spring Boot 서버 애플리케이션 2개, Nginx 1개)](https://user-images.githubusercontent.com/86584999/148642504-f52bf1b5-814c-49db-b8d1-91fc6de419d0.png)
+   
+* **postman에서 API 테스트 결과 nginx를 경유하는 것을 확인**   
+![postman에서 API 테스트 결과 nginx를 경유하는 것을 확인](https://user-images.githubusercontent.com/86584999/148642539-1ab52978-5832-42df-8f4d-1db64a4bf169.PNG)
+   
+* **로드밸런싱 테스트를 위한 API 호출, 8080 포트로 라우팅 확인**   
+![로드밸런싱 테스트를 위한 API 호출 첫번째 결과, 8080 포트로 구동된 Spring Boot 서버 애플리케이션으로 라우팅](https://user-images.githubusercontent.com/86584999/148642554-a110bc48-8443-44d8-8e0c-99d2dbad8a02.png)
+   
+* **로드밸런싱 테스트를 위한 API 호출, 8081 포트로 라우팅 확인**   
+![로드밸런싱 테스트를 위한 API 호출 두번째 결과, 8081 포트로 구동된 Spring Boot 서버 애플리케이션으로 라우팅](https://user-images.githubusercontent.com/86584999/148642553-3e0bc1e2-92fe-47cb-800b-33b124a0a411.png)
+   
 # :notebook: 관련글   
 * [**WebServer와 WAS** 개인블로그](https://wonuk.tistory.com/150)   
 * [**Forward Proxy, Reverse Proxy, Load Balancer** 개인블로그](https://wonuk.tistory.com/142?category=1021792)
