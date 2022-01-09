@@ -168,6 +168,7 @@ worker process는 하나의 스레드로 이벤트를 꺼내서 처리 해나갑
 * [**Docker란 무엇인가?** 개인블로그](https://wonuk.tistory.com/136?category=1021792)
 * [**Docker 입문上** 개인블로그](https://wonuk.tistory.com/137?category=1021792)
 * [**Docker 입문下** 개인블로그](https://wonuk.tistory.com/138?category=1021792)
+* [**Docker compose** 개인블로그](https://wonuk.tistory.com/152)
 
 
 
