@@ -42,8 +42,8 @@
 ![1](https://user-images.githubusercontent.com/86584999/145801662-0fc4242f-a810-4680-a7f2-8518a5dd4f27.JPG)   
 
 * **판매글 상세조회를 위한 View** 
-<pre><code>    CREATE VIEW V_PRODUCT_MAIN AS(
-        CREATE VIEW V_PRODUCT_DETAIL AS(
+<pre><code>
+    CREATE VIEW V_PRODUCT_DETAIL AS(
         select
         a.product_idx, a.member_id, a.title, a.content, a.price, a.delivery_price, a.status, a.updatetime,
         GROUP_CONCAT(DISTINCT b.storefilename) images,
